@@ -28,9 +28,11 @@ screen follows the patches you choose on the synth itself.
 The browser build also manages patches, which the Python builds do not. **Patch
 Manager** opens bank files — `.syx`, or a `.mid` with the dump saved inside it —
 and the synth's own memory side by side: audition, rename, reorder and drag
-patches into a set, receive a bulk dump and write one back. **Live Patch** puts that patch list next to the performance
-controls, so clicking a sound loads it into the edit buffer and moves every
-control to match, without touching the instrument's memory at all. See
+patches into a set, receive a bulk dump and write one back. **Live Patch** puts
+that patch list next to the performance controls — it is there in **Perform** as
+well, since the two are the same screen — so clicking a sound loads it into the
+edit buffer and moves every control to match, without touching the instrument's
+memory at all. See
 [web/README.md](web/README.md). A development HTTPS server is included, since Web
 MIDI needs a secure context. Or, you can launch the latest version directly from [here](https://eliggett.github.io/cc2juno/). 
 

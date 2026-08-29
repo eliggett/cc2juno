@@ -73,6 +73,18 @@ function showsControls() {
   return state.mode !== 'manager';
 }
 
+/**
+ * True where the patch list sits beside the controls.
+ *
+ * Perform is Live Patch: playing a file and playing the knobs are the same act,
+ * and having to change mode to reach the list -- while the controls carried on
+ * running underneath either way -- only ever cost a click. Both top-bar buttons
+ * therefore land on this one screen, and both read as active while it is up.
+ */
+function showsLiveList() {
+  return state.mode === 'live' || state.mode === 'perform';
+}
+
 const ports = new MidiPorts();
 const synthStream = new SysexStream();
 const detector = new MoveDetector(LEARN_MOVE_THRESHOLD);
@@ -1870,7 +1882,7 @@ function setLiveView(view) {
  * be kept in step by hand, and eventually would not have been.
  */
 function showLibrary() {
-  if (state.mode !== 'manager' && state.mode !== 'live') return;
+  if (!showsLiveList() && state.mode !== 'manager') return;
   buildLibrary();
 
   if (state.mode === 'manager') {
@@ -2473,7 +2485,8 @@ if (tabChannel) {
  * Moving between Perform, Patch Manager and Live Patch changes what is drawn and
  * nothing else -- the mapping goes on running underneath, which is the point of
  * being able to hop over to the controls and find the patch you just auditioned
- * already on them.
+ * already on them. Perform and Live Patch draw the same screen, so the only move
+ * that actually changes the view is to or from Patch Manager.
  */
 function setMode(mode) {
   if (mode === state.mode) return;
@@ -2512,7 +2525,13 @@ function setMode(mode) {
 
 /** Which mode button is lit and which side panel is up. */
 function showMode(mode) {
-  for (const name of MODES) $(`mode-${name}`).classList.toggle('is-active', mode === name);
+  // Perform and Live Patch are one screen, so pressing either lights both: the
+  // controls are live and the patch list is beside them, whichever was pressed.
+  const paired = showsLiveList();
+  for (const name of MODES) {
+    const on = mode === name || (paired && (name === 'perform' || name === 'live'));
+    $(`mode-${name}`).classList.toggle('is-active', on);
+  }
   $('panel-config').hidden = mode !== 'config';
   // Everything that is not Configure gets the Activity panel: a transfer, an
   // audition and a knob sweep all report there, and all three can happen in any
@@ -2547,10 +2566,10 @@ function refresh() {
   $('stage-body').hidden = managing;
   $('manager').hidden = !managing;
   $('header-lcd').hidden = !managing;
-  $('live-pane').hidden = state.mode !== 'live';
+  $('live-pane').hidden = !showsLiveList();
   // The view switch belongs to whichever mode is drawing controls and letting
   // them be played -- Configure draws the grid but only as a plan of it.
-  $('view-switch').hidden = state.mode !== 'perform' && state.mode !== 'live';
+  $('view-switch').hidden = !showsLiveList();
   $('view-grid').classList.toggle('is-active', !panelView);
   $('view-pg300').classList.toggle('is-active', panelView);
   $('pg300-host').hidden = !panelView;

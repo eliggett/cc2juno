@@ -51,7 +51,9 @@ change on it, and cc2juno moves the knobs to match. Optional.">From Synth:
     <button id="mode-perform" role="tab" class="is-active">Perform</button>
     <!-- The two halves of the librarian. Patch Manager is the whole screen given
          over to the two banks; Live Patch keeps the performance controls and puts
-         a patch list beside them, for playing a file rather than filing it. -->
+         a patch list beside them, for playing a file rather than filing it. That
+         second one is what Perform shows too -- the two buttons land on the same
+         screen, and both light up while it is up. -->
     <button id="mode-manager" role="tab"
             title="Organise banks, and transfer them to and from the synth">Patch Manager</button>
     <button id="mode-live" role="tab"
@@ -148,9 +150,10 @@ so there would be nothing left to press without it.">
     <div id="manager" class="manager" hidden></div>
 
     <!-- Live Patch: the same patch list as the manager's right-hand pane, put
-         beside the performance controls. It is literally the same element,
-         moved -- see showLibrary() in js/app.js -- so a file opened in one mode
-         is already open in the other, selection and all. -->
+         beside the performance controls -- and so it is up in Perform as well,
+         which is the same screen. It is literally the same element, moved -- see
+         showLibrary() in js/app.js -- so a file opened in one mode is already
+         open in the other, selection and all. -->
     <aside id="live-pane" class="live-pane" hidden></aside>
   </section>
 
